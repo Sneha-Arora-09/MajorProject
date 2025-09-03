@@ -1,0 +1,165 @@
+<% layout('/layouts/boilerplate') %>
+
+  <style>
+    #filter {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-left: -4rem;
+    }
+
+    .filter {
+      text-align: center;
+      /* margin-right: 2rem; Remove existing margins to prevent unwanted spacing */
+      padding: 1.5rem 0.5rem;
+      /* Use padding to create space between items */
+      opacity: 0.7;
+      margin-right: 16px;
+      font-size: large;
+    }
+
+    .filter:hover {
+      opacity: 1;
+      cursor: pointer;
+    }
+
+    .filter p {
+      font-size: 0.8rem;
+    }
+
+    .tax-toggle {
+      display: flex;
+      align-items: center;
+      border: 1px solid black;
+      border-radius: 1rem;
+      height: 3.25rem;
+      width: 100%;
+      padding: 1rem;
+      margin-left: 3rem;
+      
+    }
+  </style>
+
+  <div id="filter">
+
+    <div class="filter">
+      <div><i class="fa-solid fa-fire"></i></div>
+      <p>Trending</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-bed"></i></div>
+      <p>Rooms</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-mountain-city"></i></div>
+      <p>Iconic Cities</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-brands fa-fort-awesome"></i></div>
+      <p>Castles</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-mountain"></i></div>
+      <p>Mountains</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-snowflake"></i></div>
+      <p>Artic</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-campground"></i></div>
+      <p>Camping</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-cow"></i></div>
+      <p>Farms</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-umbrella-beach"></i></div>
+      <p>Beach</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-eye"></i></div>
+      <p>Amazing Views</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-water"></i></div>
+      <p>LakeFront</p>
+    </div>
+
+    <div class="filter">
+      <div>
+        <i class="fa-solid fa-igloo"></i>
+      </div>
+      <p>Domes</p>
+    </div>
+
+
+    <div class="filter">
+      <div><i class="fa-solid fa-ship"></i></div>
+      <p>Boats</p>
+    </div>
+
+    <div class="tax-toggle mb-3">
+      <div class="form-check-reverse form-switch">
+        <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+        <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+    <% for (let listing of alllist) { %>
+      <a href="/listings/<%=listing.id%>" class="link">
+        <div class="card listing-card">
+          <img src="<%=listing.image.url%>" class="card-img-top" alt="listing-image"
+            style="height: 20rem; width: 50rem;" />
+          <div class="card-img-overlay"></div>
+          <div class="card-body">
+            <p class="card-text">
+              <br>
+              <b>
+                <%=listing.title%>
+              </b>
+              <br>
+              &#8377;<%=listing.price.toLocaleString("en-IN")%> /night
+                <i class="taxinfo">+&nbsp; &nbsp;18% GST</i>
+            </p>
+          </div>
+        </div>
+      </a>
+      <% } %>
+  </div>
+  <script>
+    let taxSwitch = document.getElementById("switchCheckDefault");
+    taxSwitch.addEventListener("click", () => {
+      let taxinfo = document.getElementsByClassName("taxinfo");
+      for (info of taxinfo) {
+        if (info.style.display != "inline") {
+          info.style.display = "inline";
+        }
+        else {
+          info.style.display = "none";
+        }
+      }
+    });
+
+    
+
+    // Initialize the map once
+     
+  </script>
+ 
+  </body>
+
+  </html>
